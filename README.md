@@ -17,7 +17,8 @@ Filtro por categoria
 Os filtros usam GET, podem ser combinados e são mantidos na paginação (5 filmes por página).
 
 Captura de tela
-![Listagem](screenshots/listagem.png)
+<img width="856" height="415" alt="Captura de tela 2026-12-17 175229" src="https://github.com/user-attachments/assets/ccea327c-d863-4126-8c66-ace8275e1a0c" />
+
 
 Como executar
 ```
