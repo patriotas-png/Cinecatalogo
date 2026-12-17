@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CineCatálogo</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 30px auto; padding: 0 16px; }
+        form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        input, select, button { padding: 8px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #ccc; text-align: left; }
+        nav { margin-top: 20px; display: flex; gap: 16px; justify-content: center; }
+    </style>
+</head>
+<body>
+    <h1>CineCatálogo</h1>
+
+    <form method="get">
+        <input type="text" name="q" value="{{ busca }}" placeholder="Pesquisar por título">
+
+        <select name="diretor">
+            <option value="">Todos os diretores</option>
+            {% for d in diretores %}
+                <option value="{{ d.id }}" {% if diretor_id == d.id|stringformat:"s" %}selected{% endif %}>
+                    {{ d.nome }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="categoria">
+            <option value="">Todas as categorias</option>
+            {% for c in categorias %}
+                <option value="{{ c.id }}" {% if categoria_id == c.id|stringformat:"s" %}selected{% endif %}>
+                    {{ c.nome }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Filtrar</button>
+        <a href="{% url 'lista_filmes' %}">Limpar</a>
+    </form>
+
+    <p>{{ page_obj.paginator.count }} filme(s) encontrado(s)</p>
+
+    <table>
+        <tr><th>Título</th><th>Ano</th><th>Diretor</th><th>Categoria</th></tr>
+        {% for filme in page_obj %}
+            <tr>
+                <td>{{ filme.titulo }}</td>
+                <td>{{ filme.ano|stringformat:"d" }}</td>
+                <td>{{ filme.diretor.nome }}</td>
+                <td>{{ filme.categoria.nome }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Nenhum filme encontrado.</td></tr>
+        {% endfor %}
+    </table>
+
+    <nav>
+        {% if page_obj.has_previous %}
+            <a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>
+        {% endif %}
+
+        <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ page_obj.next_page_number }}">Próxima</a>
+        {% endif %}
+    </nav>
+</body>
+</html>
