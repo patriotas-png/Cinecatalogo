@@ -7,7 +7,9 @@ Alan (GitHub: Alanwayzzzi)
 Tema
 Catálogo de Filmes, com Título, Categoria, Diretor e Ano.
 
-Livro tem título, ano, uma chave estrangeira para Diretor e outra para categoria.
+O filme 
+
+tem título, ano, uma chave estrangeira para Diretor e outra para categoria.
 Dados cadastrados: 10 filmes, 6 diretores  e 5 categorias.
 
 Filtros implementados
